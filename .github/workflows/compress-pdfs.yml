@@ -1,13 +1,16 @@
 name: Compress Oversized PDFs
 
 on:
+  schedule:
+    # Run monthly on the 1st at 8 AM UTC (after scraping & audit)
+    - cron: '0 8 1 * *'
   workflow_dispatch:
     inputs:
       limit:
-        description: 'Max PDFs to compress (0 = all matching; default 3 for safe test)'
+        description: 'Max PDFs to compress (0 = all matching)'
         required: false
         type: number
-        default: 3
+        default: 0
       min_size_mb:
         description: 'Only compress PDFs larger than this size in MB'
         required: false
@@ -53,7 +56,7 @@ jobs:
 
       - name: Run PDF compression
         run: |
-          python compress_pdfs.py --min-size-mb "${{ inputs.min_size_mb }}" --quality "${{ inputs.quality }}" --limit "${{ inputs.limit }}" ${{ inputs.dry_run && '--dry-run' || '' }}
+          python compress_pdfs.py --min-size-mb "${{ inputs.min_size_mb || '1.0' }}" --quality "${{ inputs.quality || 'ebook' }}" --limit "${{ inputs.limit || '0' }}" ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Commit compressed PDFs if changed
         if: ${{ !inputs.dry_run }}
