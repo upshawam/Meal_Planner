@@ -1,14 +1,246 @@
 {
+  "662f5ce69eb2c19a07b94ba1-en-US.pdf": {
+    "size": 466334,
+    "status": "compressed"
+  },
+  "664187c5fe8a253ad9a7df82-en-US.pdf": {
+    "size": 445359,
+    "status": "compressed"
+  },
+  "664aee076aa70e05fa68f86c-en-US.pdf": {
+    "size": 423581,
+    "status": "compressed"
+  },
+  "666553aacda025ae2c6ee77b-en-US.pdf": {
+    "size": 464394,
+    "status": "compressed"
+  },
   "66b95a7c7eda3e9a2c7073ee-en-US.pdf": {
     "size": 469100,
+    "status": "compressed"
+  },
+  "671ef6521fda05b1d5f982c2-en-US.pdf": {
+    "size": 428130,
     "status": "compressed"
   },
   "67563baf7668eda5b4111567-en-US.pdf": {
     "size": 448956,
     "status": "compressed"
   },
+  "6874464d00ede9c67f7f2818-en-US.pdf": {
+    "size": 389988,
+    "status": "compressed"
+  },
+  "687d6f59e93f2d6b735ae72b-en-US.pdf": {
+    "size": 482943,
+    "status": "compressed"
+  },
+  "687d70ede93f2d6b735ae732-en-US.pdf": {
+    "size": 431007,
+    "status": "compressed"
+  },
   "6886b8b21a6058702bed941e-en-US.pdf": {
     "size": 420495,
+    "status": "compressed"
+  },
+  "688fdfe3733506e6d59b2377-en-US.pdf": {
+    "size": 448818,
+    "status": "compressed"
+  },
+  "6899186cca9e1ccee13caedd-en-US.pdf": {
+    "size": 750189,
+    "status": "compressed"
+  },
+  "68a1a163c6b6544f7ed4387a-en-US.pdf": {
+    "size": 797143,
+    "status": "compressed"
+  },
+  "68a1a1be2c7d4b5776f176e7-en-US.pdf": {
+    "size": 451042,
+    "status": "compressed"
+  },
+  "68d08dd9d74ec3d4b57aa7b3-en-US.pdf": {
+    "size": 834716,
+    "status": "compressed"
+  },
+  "68d092b9d74ec3d4b57aa7b7-en-US.pdf": {
+    "size": 807346,
+    "status": "compressed"
+  },
+  "68d0948ad74ec3d4b57aa7ba-en-US.pdf": {
+    "size": 777555,
+    "status": "compressed"
+  },
+  "68d58e529ed4d6794189bd69-en-US.pdf": {
+    "size": 758713,
+    "status": "compressed"
+  },
+  "68d64601d232ff05cfc44f1b-en-US.pdf": {
+    "size": 758099,
+    "status": "compressed"
+  },
+  "68d64641681e58ed6e5b092a-en-US.pdf": {
+    "size": 778733,
+    "status": "compressed"
+  },
+  "68d64652681e58ed6e5b0950-en-US.pdf": {
+    "size": 733143,
+    "status": "compressed"
+  },
+  "68d646529ed4d6794189c908-en-US.pdf": {
+    "size": 770564,
+    "status": "compressed"
+  },
+  "68d646a69ed4d6794189c9ec-en-US.pdf": {
+    "size": 452454,
+    "status": "compressed"
+  },
+  "68d649219ed4d6794189cec3-en-US.pdf": {
+    "size": 462421,
+    "status": "compressed"
+  },
+  "68d64996681e58ed6e5b0f8c-en-US.pdf": {
+    "size": 749758,
+    "status": "compressed"
+  },
+  "68d64a21681e58ed6e5b10d2-en-US.pdf": {
+    "size": 766342,
+    "status": "compressed"
+  },
+  "68d64a72d232ff05cfc45855-en-US.pdf": {
+    "size": 729424,
+    "status": "compressed"
+  },
+  "68d64a82681e58ed6e5b1193-en-US.pdf": {
+    "size": 425714,
+    "status": "compressed"
+  },
+  "68d64a879ed4d6794189d171-en-US.pdf": {
+    "size": 421210,
+    "status": "compressed"
+  },
+  "68d64a909ed4d6794189d1af-en-US.pdf": {
+    "size": 768811,
+    "status": "compressed"
+  },
+  "68d64a92681e58ed6e5b11e1-en-US.pdf": {
+    "size": 796746,
+    "status": "compressed"
+  },
+  "68d64a93681e58ed6e5b11ea-en-US.pdf": {
+    "size": 420098,
+    "status": "compressed"
+  },
+  "68d64a93d232ff05cfc458ca-en-US.pdf": {
+    "size": 767622,
+    "status": "compressed"
+  },
+  "68d64a94681e58ed6e5b11f0-en-US.pdf": {
+    "size": 411533,
+    "status": "compressed"
+  },
+  "68d64a959ed4d6794189d1d5-en-US.pdf": {
+    "size": 470453,
+    "status": "compressed"
+  },
+  "68d64bb09ed4d6794189d51f-en-US.pdf": {
+    "size": 417657,
+    "status": "compressed"
+  },
+  "68d64c769ed4d6794189d711-en-US.pdf": {
+    "size": 802781,
+    "status": "compressed"
+  },
+  "68dd7ed390f853057639d88f-en-US.pdf": {
+    "size": 810741,
+    "status": "compressed"
+  },
+  "68dd7f4d90f853057639d895-en-US.pdf": {
+    "size": 810741,
+    "status": "compressed"
+  },
+  "68dd7f8a396adcc61a3eb7cd-en-US.pdf": {
+    "size": 752784,
+    "status": "compressed"
+  },
+  "68e4d0ceb55e5085d2193335-en-US.pdf": {
+    "size": 758034,
+    "status": "compressed"
+  },
+  "68e8063da267a9c2fbff6323-en-US.pdf": {
+    "size": 436510,
+    "status": "compressed"
+  },
+  "68e91797a267a9c2fbff78fd-en-US.pdf": {
+    "size": 437211,
+    "status": "compressed"
+  },
+  "690517239140c7b54fefa942-en-US.pdf": {
+    "size": 754105,
+    "status": "compressed"
+  },
+  "69725d1b6aaab04ab6504e99-en-US.pdf": {
+    "size": 532164,
+    "status": "compressed"
+  },
+  "69938986902e15b3377789c4-en-US.pdf": {
+    "size": 687661,
+    "status": "compressed"
+  },
+  "6998d0641d69a6906de2865d-en-US.pdf": {
+    "size": 419689,
+    "status": "compressed"
+  },
+  "6998d19be7df7da5bcf45b38-en-US.pdf": {
+    "size": 422848,
+    "status": "compressed"
+  },
+  "69b2f0fc7daca7cf6f502465-en-US.pdf": {
+    "size": 448075,
+    "status": "compressed"
+  },
+  "69b95b4cfff2efa4150e5975-en-US.pdf": {
+    "size": 474776,
+    "status": "compressed"
+  },
+  "69b963c1fff2efa4150e5ff2-en-US.pdf": {
+    "size": 468528,
+    "status": "compressed"
+  },
+  "69b96b96d378378da7ab60fc-en-US.pdf": {
+    "size": 487488,
+    "status": "compressed"
+  },
+  "69b96b98d378378da7ab6105-en-US.pdf": {
+    "size": 464443,
+    "status": "compressed"
+  },
+  "69b96b9bfff2efa4150e65ed-en-US.pdf": {
+    "size": 462725,
+    "status": "compressed"
+  },
+  "69dfa95d68ee73d4d3008fe4-en-US.pdf": {
+    "size": 459053,
+    "status": "compressed"
+  },
+  "6a57c29ad4e23d8455071715-en-US.pdf": {
+    "size": 678807,
+    "status": "compressed"
+  },
+  "6a873d2c6c42830ac440b5ed-en-US.pdf": {
+    "size": 503912,
+    "status": "compressed"
+  },
+  "6a873d393f4e4e575fefd736-en-US.pdf": {
+    "size": 552121,
+    "status": "compressed"
+  },
+  "6a873d396c42830ac440b5f3-en-US.pdf": {
+    "size": 491388,
+    "status": "compressed"
+  },
+  "6a9987f3e75bbd5a4ef5efdc-en-US.pdf": {
+    "size": 501184,
     "status": "compressed"
   }
 }
