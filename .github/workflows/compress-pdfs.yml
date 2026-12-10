@@ -1,0 +1,74 @@
+name: Compress Oversized PDFs
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max PDFs to compress (0 = all matching; default 3 for safe test)'
+        required: false
+        type: number
+        default: 3
+      min_size_mb:
+        description: 'Only compress PDFs larger than this size in MB'
+        required: false
+        type: string
+        default: '1.0'
+      quality:
+        description: 'Ghostscript quality preset'
+        required: false
+        type: choice
+        options:
+          - ebook
+          - printer
+          - screen
+        default: 'ebook'
+      dry_run:
+        description: 'Preview matching PDFs without modifying files'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Ghostscript
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ghostscript
+
+      - name: Run PDF compression
+        run: |
+          python compress_pdfs.py --min-size-mb "${{ inputs.min_size_mb }}" --quality "${{ inputs.quality }}" --limit "${{ inputs.limit }}" ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Commit compressed PDFs if changed
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/pdfs/
+          if [ -f .pdf_compress_cache.json ]; then
+            git add .pdf_compress_cache.json
+          fi
+          if git diff --staged --quiet; then
+            echo "No PDF changes to commit"
+            exit 0
+          fi
+          git commit -m "🗜️ Compress oversized recipe PDFs [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
