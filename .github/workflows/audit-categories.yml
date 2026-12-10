@@ -9,17 +9,20 @@ on:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-      
+          persist-credentials: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
       
       - name: Run categorization audit
         run: |
@@ -27,7 +30,14 @@ jobs:
       
       - name: Commit report if changed
         run: |
+          set -euo pipefail
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add docs/uncategorized_ingredients.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "📊 Update ingredient categorization report [skip ci]" && git push)
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "📊 Update ingredient categorization report [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

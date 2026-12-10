@@ -19,13 +19,13 @@ def normalize(text):
 
 def load_categories():
     """Load ingredient categories from JSON file."""
-    with open('docs/ingredient_categories.json', 'r') as f:
+    with open('docs/ingredient_categories.json', 'r', encoding='utf-8') as f:
         return json.load(f)
 
 def load_spice_blends():
     """Load spice blends from JSON file."""
     try:
-        with open('docs/spice_blends.json', 'r') as f:
+        with open('docs/spice_blends.json', 'r', encoding='utf-8') as f:
             return json.load(f)
     except:
         return {}
@@ -87,7 +87,7 @@ def collect_all_ingredients(weeks_dir='docs/weeks'):
     for filename in sorted(os.listdir(weeks_dir)):
         if filename.endswith('.json'):
             filepath = os.path.join(weeks_dir, filename)
-            with open(filepath, 'r') as f:
+            with open(filepath, 'r', encoding='utf-8') as f:
                 data = json.load(f)
                 week = filename.replace('.json', '')
                 
@@ -154,7 +154,7 @@ def main():
     
     # Write report
     report_path = 'docs/uncategorized_ingredients.json'
-    with open(report_path, 'w') as f:
+    with open(report_path, 'w', encoding='utf-8') as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
     
     # Print summary
