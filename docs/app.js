@@ -396,6 +396,17 @@
     return normalized.toLowerCase().trim();
   }
 
+  // Tier 2: Generic word-boundary fallback rules (checked only if no specific keyword matched)
+  const FALLBACK_CATEGORY_RULES = [
+    { category: "Spices", pattern: /\b(?:spice|spices|seasoning|seasonings|rub|rubs|masala|peppercorns?)\b/ },
+    { category: "Condiments", pattern: /\b(?:sauce|sauces|glaze|glazes|paste|pastes|jam|jams|jelly|marmalade|dressing|dressings|vinaigrette|crema|aioli|mayo|mayonnaise|chutney|relish|salsa|dip|dips|marinade|demi-glace|demi glace|oil|vinegar|syrup|ketchup|mustard|gravy|pickle|pickles|pickled|kimchi|sauerkraut)\b/ },
+    { category: "Bakery", pattern: /\b(?:bread|breads|bun|buns|roll|rolls|dough|crust|crusts|tortilla|tortillas|wrap|wraps|pita|naan|bagel|bagels|baguette|croissant|muffin|muffins|biscuit|biscuits|flatbread|flatbreads|pastry|pastries|brioche|ciabatta|focaccia|tostada|tostadas)\b/ },
+    { category: "Dairy", pattern: /\b(?:cheese|cheeses|milk|cream|creme|butter|buttermilk|yogurt|labneh|burrata|ricotta|mozzarella|cheddar|parmesan|feta|gouda|brie|cotija|paneer|halloumi|kefir|ghee|eggs?)\b/ },
+    { category: "Meat", pattern: /\b(?:chicken|beef|pork|steak|steaks|turkey|lamb|duck|veal|bison|venison|sausage|sausages|chorizo|bacon|ham|salami|pepperoni|prosciutto|pancetta|meatballs?|cutlets?|tenderloin|sirloin|ribeye|rib-eye|brisket|salmon|cod|tilapia|tuna|trout|halibut|barramundi|haddock|snapper|shrimp|prawns?|scallops?|clams?|mussels?|lobster|crab|calamari|squid|octopus|fish|fillets?)\b/ },
+    { category: "Pantry", pattern: /\b(?:rice|pasta|noodles?|spaghetti|macaroni|gnocchi|ravioli|tortelloni|quinoa|couscous|farro|barley|oats|grain|grains|flour|sugar|honey|beans?|lentils?|chickpeas?|broth|stock|bouillon|concentrate|soup|canned|frozen|dried|crispy|crunch|chips?|crackers?|croutons?|breadcrumbs?|panko|nuts?|almonds?|walnuts?|pecans?|cashews?|peanuts?|pistachios?|seeds?|dumplings?|wrappers?|falafel|tofu|tempeh|seitan|trays?)\b/ },
+    { category: "Produce", pattern: /\b(?:salad|salads|greens|lettuce|spinach|kale|arugula|cabbage|slaw|sprouts?|peppers?|tomato|tomatoes|potato|potatoes|onion|onions|garlic|shallots?|scallions?|mushrooms?|carrots?|celery|cucumber|zucchini|squash|broccoli|cauliflower|asparagus|peas|corn|avocado|lemon|lime|orange|apple|pear|peach|plum|berry|berries|herbs?|cilantro|parsley|basil|mint|dill|thyme|rosemary|oregano|sage|chives?|ginger|radish|beets?|turnips?|eggplant|edamame)\b/ }
+  ];
+
   // Categorize an ingredient based on keyword matching
   function categorizeIngredient(ingredientName) {
     const normalized = normalizeIngredient(ingredientName);
@@ -444,6 +455,13 @@
       }
     }
     
+    // Tier 2 fallback: match broad word-boundary patterns for unseen ingredient variants
+    for (const rule of FALLBACK_CATEGORY_RULES) {
+      if (rule.pattern.test(normalized)) {
+        return rule.category;
+      }
+    }
+
     return "Other";
   }
 

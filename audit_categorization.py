@@ -6,8 +6,20 @@ Creates docs/uncategorized_ingredients.json with items needing review.
 """
 import json
 import os
+import re
 from datetime import datetime
 import unicodedata
+
+# Tier 2: Generic word-boundary fallback rules (kept in sync with docs/app.js)
+FALLBACK_CATEGORY_RULES = [
+    ("Spices", re.compile(r"\b(?:spice|spices|seasoning|seasonings|rub|rubs|masala|peppercorns?)\b")),
+    ("Condiments", re.compile(r"\b(?:sauce|sauces|glaze|glazes|paste|pastes|jam|jams|jelly|marmalade|dressing|dressings|vinaigrette|crema|aioli|mayo|mayonnaise|chutney|relish|salsa|dip|dips|marinade|demi-glace|demi glace|oil|vinegar|syrup|ketchup|mustard|gravy|pickle|pickles|pickled|kimchi|sauerkraut)\b")),
+    ("Bakery", re.compile(r"\b(?:bread|breads|bun|buns|roll|rolls|dough|crust|crusts|tortilla|tortillas|wrap|wraps|pita|naan|bagel|bagels|baguette|croissant|muffin|muffins|biscuit|biscuits|flatbread|flatbreads|pastry|pastries|brioche|ciabatta|focaccia|tostada|tostadas)\b")),
+    ("Dairy", re.compile(r"\b(?:cheese|cheeses|milk|cream|creme|butter|buttermilk|yogurt|labneh|burrata|ricotta|mozzarella|cheddar|parmesan|feta|gouda|brie|cotija|paneer|halloumi|kefir|ghee|eggs?)\b")),
+    ("Meat", re.compile(r"\b(?:chicken|beef|pork|steak|steaks|turkey|lamb|duck|veal|bison|venison|sausage|sausages|chorizo|bacon|ham|salami|pepperoni|prosciutto|pancetta|meatballs?|cutlets?|tenderloin|sirloin|ribeye|rib-eye|brisket|salmon|cod|tilapia|tuna|trout|halibut|barramundi|haddock|snapper|shrimp|prawns?|scallops?|clams?|mussels?|lobster|crab|calamari|squid|octopus|fish|fillets?)\b")),
+    ("Pantry", re.compile(r"\b(?:rice|pasta|noodles?|spaghetti|macaroni|gnocchi|ravioli|tortelloni|quinoa|couscous|farro|barley|oats|grain|grains|flour|sugar|honey|beans?|lentils?|chickpeas?|broth|stock|bouillon|concentrate|soup|canned|frozen|dried|crispy|crunch|chips?|crackers?|croutons?|breadcrumbs?|panko|nuts?|almonds?|walnuts?|pecans?|cashews?|peanuts?|pistachios?|seeds?|dumplings?|wrappers?|falafel|tofu|tempeh|seitan|trays?)\b")),
+    ("Produce", re.compile(r"\b(?:salad|salads|greens|lettuce|spinach|kale|arugula|cabbage|slaw|sprouts?|peppers?|tomato|tomatoes|potato|potatoes|onion|onions|garlic|shallots?|scallions?|mushrooms?|carrots?|celery|cucumber|zucchini|squash|broccoli|cauliflower|asparagus|peas|corn|avocado|lemon|lime|orange|apple|pear|peach|plum|berry|berries|herbs?|cilantro|parsley|basil|mint|dill|thyme|rosemary|oregano|sage|chives?|ginger|radish|beets?|turnips?|eggplant|edamame)\b")),
+]
 
 def normalize(text):
     """Normalize text for matching (lowercase, strip accents)."""
@@ -74,6 +86,12 @@ def categorize_ingredient(ingredient_name, categories, spice_blends):
             if normalize(keyword) in normalized:
                 return (category_map.get(cat_key, "Other"), keyword)
     
+    # Tier 2 fallback: match broad word-boundary patterns for unseen ingredient variants
+    for category_name, pattern in FALLBACK_CATEGORY_RULES:
+        match = pattern.search(normalized)
+        if match:
+            return (category_name, f"fallback:{match.group(0)}")
+
     return ("Uncategorized", None)
 
 def collect_all_ingredients(weeks_dir='docs/weeks'):
