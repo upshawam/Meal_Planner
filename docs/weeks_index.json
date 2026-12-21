@@ -1,6 +1,12 @@
 [
   {
     "year": 2026,
+    "week": 53,
+    "path": "weeks/2026-W53.json",
+    "archived_at": 1797833744
+  },
+  {
+    "year": 2026,
     "week": 52,
     "path": "weeks/2026-W52.json",
     "archived_at": 1797229084
